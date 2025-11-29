@@ -1,0 +1,117 @@
+:root {
+  /* Professional Color Palette */
+  --primary-color: #4f46e5;
+  /* Indigo 600 */
+  --primary-hover: #4338ca;
+  /* Indigo 700 */
+  --secondary-color: #64748b;
+  /* Slate 500 */
+  --background-bg: #f8fafc;
+  /* Slate 50 */
+  --surface-bg: #ffffff;
+  /* White */
+  --text-main: #0f172a;
+  /* Slate 900 */
+  --text-muted: #64748b;
+  /* Slate 500 */
+  --border-color: #e2e8f0;
+  /* Slate 200 */
+
+  /* Bootstrap Overrides Variables */
+  --bs-body-bg: var(--background-bg);
+  --bs-body-color: var(--text-main);
+  --bs-primary: var(--primary-color);
+  --bs-primary-rgb: 79, 70, 229;
+}
+
+body {
+  background-color: var(--background-bg);
+  color: var(--text-main);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* --- Typography --- */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  /* Tight tracking for modern feel */
+  color: var(--text-main);
+}
+
+/* --- Card Styling --- */
+.card {
+  border: 1px solid var(--border-color);
+  border-radius: 0.75rem;
+  /* 12px */
+  box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  /* Subtle shadow */
+  background-color: var(--surface-bg);
+  transition: all 0.2s ease-in-out;
+}
+
+.card:hover {
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  transform: translateY(-2px);
+}
+
+/* --- Form Controls --- */
+.form-control {
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border-color);
+  background-color: var(--background-bg);
+}
+
+.form-control:focus {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+  /* Custom focus ring */
+  background-color: var(--surface-bg);
+}
+
+/* --- Buttons --- */
+.btn {
+  font-weight: 600;
+  padding: 0.6rem 1.2rem;
+  border-radius: 0.5rem;
+  transition: all 0.2s;
+}
+
+.btn-primary {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-hover);
+  border-color: var(--primary-hover);
+}
+
+/* --- Navbar Customization --- */
+.navbar {
+  background-color: var(--surface-bg) !important;
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05);
+}
+
+.nav-link {
+  color: var(--text-muted) !important;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--primary-color) !important;
+}
+
+/* --- Layout Utility --- */
+.main-content {
+  min-height: 80vh;
+  padding-bottom: 3rem;
+}
