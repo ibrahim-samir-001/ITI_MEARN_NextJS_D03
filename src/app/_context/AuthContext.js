@@ -7,6 +7,8 @@ const AuthContext = createContext();
 export const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
   const [token, setToken] = useState(null);
+  // Loading state starts as true
+  const [isLoading, setIsLoading] = useState(true);
   const router = useRouter();
 
   // Store user data for hydration
@@ -18,6 +20,8 @@ export const AuthProvider = ({ children }) => {
       setUser(JSON.parse(storedUser));
       setToken(storedToken);
     }
+    // Mark loading as finished after checking storage
+    setIsLoading(false);
   }, []);
 
   const login = (userData, authToken) => {
@@ -37,7 +41,8 @@ export const AuthProvider = ({ children }) => {
   };
 
   return (
-    <AuthContext.Provider value={{ user, token, login, logout }}>
+    // Expose isLoading
+    <AuthContext.Provider value={{ user, token, login, logout, isLoading }}>
       {children}
     </AuthContext.Provider>
   );
